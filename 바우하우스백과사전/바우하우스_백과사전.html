@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>알록달록 바우하우스 백과사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1b1b; --paper:#fffaf0;
+  --red:#ff4f4f; --yellow:#ffd23f; --blue:#3a86ff; --pink:#ff8fc7;
+  --mint:#3ddc97; --purple:#9b5de5; --orange:#ff9f1c;
+  --shadow:6px 6px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Gowun Dodum','Malgun Gothic',sans-serif;
+  font-size:19px; line-height:1.75;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(var(--ink) 1.4px, transparent 1.6px),
+    radial-gradient(var(--pink) 2px, transparent 2.5px);
+  background-size:28px 28px, 46px 46px;
+  background-position:0 0, 13px 19px;
+}
+h1,h2,h3,.btn,.menu a,.num,.year{font-family:'Jua','Malgun Gothic',sans-serif;font-weight:400}
+
+/* ---------- 머리글 ---------- */
+header{
+  position:relative; overflow:hidden; padding:46px 20px 70px; text-align:center;
+  background:var(--yellow); border-bottom:5px solid var(--ink);
+}
+header h1{
+  font-size:clamp(38px,7vw,78px); margin:0; line-height:1.15;
+  text-shadow:4px 4px 0 var(--pink), 8px 8px 0 var(--ink);
+  color:#fff; -webkit-text-stroke:2px var(--ink);
+}
+header p{font-size:21px;margin:14px auto 0;max-width:640px;background:#fff;border:3px solid var(--ink);
+  border-radius:40px;padding:8px 22px;display:inline-block;box-shadow:var(--shadow)}
+.deco{position:absolute;pointer-events:none}
+.d1{width:90px;height:90px;border-radius:50%;background:var(--blue);border:4px solid var(--ink);top:20px;left:6%;animation:bob 4s ease-in-out infinite}
+.d2{width:0;height:0;border-left:50px solid transparent;border-right:50px solid transparent;border-bottom:86px solid var(--red);top:30px;right:8%;animation:spin 12s linear infinite;filter:drop-shadow(4px 4px 0 var(--ink))}
+.d3{width:70px;height:70px;background:var(--mint);border:4px solid var(--ink);bottom:20px;left:18%;transform:rotate(18deg);animation:bob 5s ease-in-out infinite reverse}
+.d4{bottom:8px;right:16%;width:180px;height:40px}
+.d5{width:120px;height:28px;top:58%;left:2%;background:repeating-linear-gradient(45deg,var(--ink) 0 6px,transparent 6px 14px)}
+.d6{width:44px;height:44px;border-radius:50%;border:8px dotted var(--purple);top:12px;left:42%}
+@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 메뉴 ---------- */
+nav{position:sticky;top:0;z-index:20;background:var(--ink);padding:10px 8px;border-bottom:4px solid var(--ink)}
+.menu{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0;padding:0;list-style:none}
+.menu a{
+  display:block;text-decoration:none;color:var(--ink);font-size:18px;padding:6px 14px;
+  border:3px solid var(--ink);border-radius:14px;background:#fff;transition:transform .15s;
+}
+.menu li:nth-child(6n+1) a{background:var(--yellow)}
+.menu li:nth-child(6n+2) a{background:var(--pink)}
+.menu li:nth-child(6n+3) a{background:var(--mint)}
+.menu li:nth-child(6n+4) a{background:#8ec5ff}
+.menu li:nth-child(6n+5) a{background:#ffb3a7}
+.menu li:nth-child(6n+6) a{background:#cdb4ff}
+.menu a:hover{transform:translateY(-3px) rotate(-2deg)}
+.menu a.active{background:#fff !important;box-shadow:inset 0 -6px 0 var(--red);transform:scale(1.06)}
+
+/* ---------- 본문 ---------- */
+main{max-width:1080px;margin:0 auto;padding:34px 18px 60px}
+.page{display:none;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.page.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.sec-title{
+  font-size:clamp(30px,4.5vw,46px);margin:0 0 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.sec-title::after{content:"";flex:1;min-width:80px;height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18'%3E%3Cpath d='M0 9 Q10 0 20 9 T40 9' fill='none' stroke='%231b1b1b' stroke-width='4'/%3E%3C/svg%3E") repeat-x}
+.num{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;
+  background:var(--red);color:#fff;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:30px}
+.lead{font-size:22px;background:#fff;border:3px solid var(--ink);border-left:16px solid var(--blue);
+  padding:14px 20px;border-radius:6px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin:26px 0}
+.card{position:relative;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:20px 22px;
+  box-shadow:var(--shadow);transition:transform .2s}
+.grid .card:nth-child(odd){transform:rotate(-1deg)}
+.grid .card:nth-child(even){transform:rotate(1deg)}
+.grid .card:hover{transform:rotate(0) translateY(-6px);box-shadow:10px 10px 0 var(--ink)}
+.card h3{margin:4px 0 8px;font-size:25px;line-height:1.3}
+.card p{margin:6px 0}
+.c-red{background:#ffd6d6}.c-yellow{background:#fff1b8}.c-blue{background:#d4e6ff}
+.c-pink{background:#ffe0f0}.c-mint{background:#d2f8e6}.c-purple{background:#eadcff}
+.card::before{content:"";position:absolute;top:-14px;right:18px;width:26px;height:26px;border:3px solid var(--ink);border-radius:50%;background:var(--yellow)}
+.c-yellow::before{background:var(--blue)}.c-blue::before{background:var(--red);border-radius:4px;transform:rotate(45deg)}
+.c-pink::before{background:var(--mint)}.c-mint::before{background:var(--pink);border-radius:4px}
+.c-purple::before{background:var(--orange)}
+.icon,.avatar{font-size:46px;line-height:1}
+.avatar{width:84px;height:84px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-radius:50%;margin-bottom:6px;box-shadow:3px 3px 0 var(--ink)}
+.tag{font-family:'Jua';color:var(--purple);font-size:18px}
+.tip{margin:24px 0;padding:16px 20px;border:3px dashed var(--ink);border-radius:16px;
+  background:repeating-linear-gradient(-45deg,#fff 0 14px,#fff7cc 14px 28px);font-size:19px}
+.word{background:linear-gradient(transparent 55%,var(--yellow) 55%);font-weight:700;cursor:help}
+img{max-width:100%}
+.figure{margin:26px 0;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:16px;box-shadow:var(--shadow);text-align:center}
+.figure svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.figure figcaption{font-family:'Jua';font-size:20px;margin-top:8px}
+.card svg.mini{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 8px}
+.fig-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+
+.timeline{list-style:none;padding:0;margin:30px 0;position:relative}
+.timeline::before{content:"";position:absolute;left:58px;top:0;bottom:0;width:6px;background:var(--ink)}
+.timeline li{position:relative;display:flex;gap:26px;align-items:flex-start;margin-bottom:22px}
+.year{flex:0 0 118px;text-align:center;font-size:24px;background:var(--yellow);border:4px solid var(--ink);border-radius:12px;padding:4px;z-index:1;box-shadow:4px 4px 0 var(--ink)}
+.timeline li:nth-child(even) .year{background:var(--pink)}
+.timeline li:nth-child(3n) .year{background:var(--mint)}
+.timeline li span{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 16px;flex:1}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:12px 16px 12px 66px;margin:14px 0;background:#fff;border:3px solid var(--ink);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:40px;height:40px;
+  display:grid;place-items:center;background:var(--blue);color:#fff;border:3px solid var(--ink);border-radius:50%;font-family:'Jua';font-size:22px}
+
+.btn{font-size:21px;padding:10px 24px;border:4px solid var(--ink);border-radius:40px;background:var(--red);color:#fff;
+  cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:.12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+
+/* 도형 게임 */
+.shape-game{background:#fff;border:4px solid var(--ink);border-radius:20px;padding:22px;margin:28px 0;box-shadow:var(--shadow);text-align:center}
+.shape-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:24px 0}
+.shape{width:120px;height:120px;background:#eee;border:5px solid var(--ink);cursor:pointer;transition:background .25s,transform .2s}
+.shape:hover{transform:scale(1.08) rotate(-4deg)}
+.shape.ci{border-radius:50%}
+.shape.tri{clip-path:polygon(50% 0,100% 100%,0 100%);border:none;background-color:#ddd;
+  filter:drop-shadow(0 0 0 var(--ink))}
+#shapeResult{font-size:21px;font-family:'Jua'}
+
+/* 퀴즈 */
+.q{margin:22px 0}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.opt{font-family:'Gowun Dodum';font-size:18px;font-weight:700;padding:8px 18px;border:3px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.opt:hover:not(:disabled){background:var(--yellow)}
+.opt.right{background:var(--mint)}.opt.wrong{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.feedback{font-family:'Jua';font-size:21px;margin:4px 0}
+.score-box{text-align:center;margin:30px 0}
+#scoreText{font-family:'Jua';font-size:28px}
+
+/* 사전 */
+.dict-search{width:100%;font-size:21px;padding:12px 18px;border:4px solid var(--ink);border-radius:40px;margin:16px 0;box-shadow:var(--shadow);font-family:inherit}
+.dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
+.entry{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px 18px;box-shadow:4px 4px 0 var(--ink)}
+.entry:nth-child(4n+1){border-top:12px solid var(--red)}.entry:nth-child(4n+2){border-top:12px solid var(--blue)}
+.entry:nth-child(4n+3){border-top:12px solid var(--yellow)}.entry:nth-child(4n){border-top:12px solid var(--mint)}
+.entry dt{font-family:'Jua';font-size:24px}.entry dd{margin:4px 0 0}
+
+/* 처음 화면 */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin:28px 0}
+.home-card{display:block;text-decoration:none;color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:20px;box-shadow:var(--shadow);transition:.2s}
+.home-card:hover{transform:translateY(-6px) rotate(-1.5deg);box-shadow:10px 10px 0 var(--ink)}
+.home-card .icon{font-size:52px}
+.home-card h3{font-size:25px;margin:8px 0 2px}
+.home-card p{margin:0;font-size:17px}
+.guide{display:flex;gap:18px;align-items:center;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:18px 22px;box-shadow:var(--shadow)}
+.guide .mascot{font-size:64px;animation:bob 3s ease-in-out infinite}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+.pager .btn{background:var(--blue)}
+.pager .btn.next{background:var(--mint);color:var(--ink)}
+
+footer{text-align:center;padding:26px;background:var(--ink);color:#fff;font-family:'Jua';font-size:18px}
+footer span{color:var(--yellow)}
+@media (max-width:600px){
+  body{font-size:17px}
+  .timeline::before{left:44px}.year{flex-basis:90px;font-size:20px}
+  .shape{width:90px;height:90px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="deco d1"></div><div class="deco d2"></div><div class="deco d3"></div>
+  <svg class="deco d4" viewBox="0 0 180 40"><path d="M0 20 L20 4 L40 36 L60 4 L80 36 L100 4 L120 36 L140 4 L160 36 L180 20" fill="none" stroke="#1b1b1b" stroke-width="6"/></svg>
+  <div class="deco d5"></div><div class="deco d6"></div>
+  <h1>알록달록<br>바우하우스 백과사전</h1>
+  <p>🔺 🟥 🔵 세모, 네모, 동그라미로 세상을 바꾼 학교 이야기</p>
+</header>
+
+<nav>
+  <ul class="menu" id="menu">
+    <li><a href="#home">🏠 처음</a></li>
+    <li><a href="#what">🤔 뭐예요?</a></li>
+    <li><a href="#history">📜 이야기</a></li>
+    <li><a href="#people">👩‍🏫 선생님들</a></li>
+    <li><a href="#shapes">🔺 모양과 색</a></li>
+    <li><a href="#works">🪑 작품들</a></li>
+    <li><a href="#today">🏙️ 우리 주변</a></li>
+    <li><a href="#quiz">🎯 퀴즈</a></li>
+    <li><a href="#dict">📖 낱말 사전</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="home" class="page">
+  <div class="guide">
+    <div class="mascot">🤖</div>
+    <div><b style="font-family:Jua;font-size:24px">안녕하세요! 저는 안내 로봇 '바우'예요.</b><br>
+    아주 먼 옛날, 독일에 <b>그림 그리기</b>와 <b>물건 만들기</b>를 함께 배우는 특별한 학교가 있었어요. 그 학교 이름이 바로 <b>바우하우스</b>랍니다. 아래 메뉴를 하나씩 눌러서 함께 탐험해 봐요!</div>
+  </div>
+  <div class="home-grid">
+    <a class="home-card c-yellow" href="#what"><div class="icon">🤔</div><h3>1. 바우하우스가 뭐예요?</h3><p>이름 뜻과 학교 이야기</p></a>
+    <a class="home-card c-pink" href="#history"><div class="icon">📜</div><h3>2. 바우하우스 이야기</h3><p>언제, 어디서 생겼을까?</p></a>
+    <a class="home-card c-mint" href="#people"><div class="icon">👩‍🏫</div><h3>3. 멋진 선생님들</h3><p>칸딘스키, 클레, 그로피우스…</p></a>
+    <a class="home-card c-blue" href="#shapes"><div class="icon">🔺</div><h3>4. 모양과 색</h3><p>도형 색칠 게임도 있어요!</p></a>
+    <a class="home-card c-red" href="#works"><div class="icon">🪑</div><h3>5. 유명한 작품들</h3><p>의자, 램프, 장난감 배</p></a>
+    <a class="home-card c-purple" href="#today"><div class="icon">🏙️</div><h3>6. 우리 주변의 바우하우스</h3><p>오늘도 우리 곁에 있어요</p></a>
+    <a class="home-card c-yellow" href="#quiz"><div class="icon">🎯</div><h3>7. 도전! 퀴즈</h3><p>몇 개나 맞힐 수 있을까?</p></a>
+    <a class="home-card c-pink" href="#dict"><div class="icon">📖</div><h3>8. 낱말 사전</h3><p>어려운 말을 쉽게 풀어요</p></a>
+  </div>
+</section>
+
+<section id="what" class="page">
+  <h2 class="sec-title"><span class="num">1</span> 바우하우스가 뭐예요? 🏫</h2>
+  <p class="lead">바우하우스는 아주 오래전 독일에 있던 특별한 학교예요. "쓰기 편하고 예쁜 물건"을 만드는 새 방법이 여기서 태어났어요!</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미술 더하기 기술은 바우하우스">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="0" y="0" width="760" height="320" fill="#fff8e6" stroke="none"/>
+        <circle cx="40" cy="40" r="8" fill="#ff8fc7"/><circle cx="720" cy="290" r="8" fill="#3ddc97"/><circle cx="700" cy="40" r="8" fill="#9b5de5"/>
+        <!-- palette -->
+        <path d="M60 150 C40 90 110 50 180 60 C250 70 260 140 220 175 C190 200 160 170 140 195 C120 225 70 205 60 150Z" fill="#ff4f4f"/>
+        <circle cx="105" cy="115" r="16" fill="#ffd23f"/><circle cx="160" cy="95" r="16" fill="#3a86ff"/><circle cx="210" cy="125" r="16" fill="#3ddc97"/><circle cx="110" cy="170" r="14" fill="#fff"/>
+        <path d="M230 40 L290 100" stroke-width="9"/><path d="M285 95 l22 22" stroke="#9b5de5" stroke-width="9"/>
+        <text x="140" y="260" font-family="Jua, sans-serif" font-size="40" text-anchor="middle" fill="#1b1b1b" stroke="none">미술 🎨</text>
+        <text x="300" y="175" font-family="Jua, sans-serif" font-size="80" text-anchor="middle" fill="#1b1b1b" stroke="none">+</text>
+        <!-- wrench/gear -->
+        <circle cx="440" cy="140" r="55" fill="#3a86ff"/>
+        <path d="M440 70v-18M440 210v18M370 140h-18M510 140h18M390 90l-12-12M490 190l12 12M490 90l12-12M390 190l-12 12" stroke-width="14"/>
+        <circle cx="440" cy="140" r="55" fill="#3a86ff"/><circle cx="440" cy="140" r="20" fill="#fff8e6"/>
+        <text x="440" y="260" font-family="Jua, sans-serif" font-size="40" text-anchor="middle" fill="#1b1b1b" stroke="none">기술 🔧</text>
+        <text x="540" y="175" font-family="Jua, sans-serif" font-size="80" text-anchor="middle" fill="#1b1b1b" stroke="none">=</text>
+        <!-- house -->
+        <rect x="585" y="115" width="130" height="105" fill="#ffd23f"/>
+        <path d="M570 120 L650 55 L730 120Z" fill="#ff4f4f"/>
+        <rect x="635" y="165" width="30" height="55" fill="#9b5de5"/><rect x="598" y="135" width="26" height="26" fill="#fff"/><rect x="676" y="135" width="26" height="26" fill="#fff"/>
+        <text x="650" y="270" font-family="Jua, sans-serif" font-size="38" text-anchor="middle" fill="#1b1b1b" stroke="none">바우하우스</text>
+        <path d="M20 295 q15 -18 30 0 t30 0 t30 0 t30 0" fill="none" stroke="#ff8fc7"/>
+      </g>
+    </svg>
+    <figcaption>그림도 그리고, 물건도 만드는 학교!</figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="card c-red">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="50" y="25" width="120" height="100" rx="8" fill="#fff"/>
+          <rect x="50" y="25" width="120" height="30" fill="#3a86ff"/>
+          <path d="M80 12v22M140 12v22"/>
+          <text x="110" y="100" font-family="Jua, sans-serif" font-size="34" text-anchor="middle" fill="#1b1b1b" stroke="none">1919</text>
+          <circle cx="25" cy="110" r="8" fill="#ffd23f"/><circle cx="198" cy="40" r="8" fill="#3ddc97"/>
+        </g>
+      </svg>
+      <h3>🗓️ 1919년, 독일에서 시작!</h3>
+      <p>1919년 독일에서 문을 연 학교예요. 100년도 더 전이지만, 그때 생각이 지금도 우리 주변에 남아 있어요.</p>
+    </div>
+    <div class="card c-yellow">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="60" y="65" width="100" height="65" fill="#ff8fc7"/>
+          <path d="M45 70 L110 15 L175 70Z" fill="#ff4f4f"/>
+          <rect x="97" y="90" width="26" height="40" fill="#3a86ff"/>
+          <circle cx="25" cy="30" r="8" fill="#9b5de5"/><circle cx="198" cy="110" r="8" fill="#3ddc97"/>
+        </g>
+      </svg>
+      <h3>🏠 이름에 담긴 뜻</h3>
+      <p>'바우하우스'는 독일어로 <span class="word">집 짓기</span>예요. 미술, 건축, 물건 만들기를 하나로 쌓아 올리자는 뜻이에요.</p>
+    </div>
+    <div class="card c-blue">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M30 120 L85 30" stroke-width="10" stroke="#9b5de5"/>
+          <path d="M80 40 q20 -30 30 -10 q-5 25 -25 20Z" fill="#ff4f4f"/>
+          <circle cx="150" cy="75" r="30" fill="#ffd23f"/><circle cx="150" cy="75" r="10" fill="#fff"/>
+          <path d="M150 38v-10M150 122v-10M113 75h-10M197 75h10M124 49l-7-7M176 101l7 7M176 49l7-7M124 101l-7 7"/>
+        </g>
+      </svg>
+      <h3>🎨 미술과 기술을 함께!</h3>
+      <p>그림 그리기와 물건 만들기를 따로 배우지 않고 함께 배웠어요. 나무, 금속, 천으로 직접 만들어 봤답니다.</p>
+    </div>
+  </div>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bau는 짓다, Haus는 집">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="760" height="320" fill="#eef6ff" stroke="none"/>
+        <!-- bricks -->
+        <rect x="50" y="200" width="70" height="40" fill="#ff4f4f"/><rect x="120" y="200" width="70" height="40" fill="#ffd23f"/>
+        <rect x="85" y="160" width="70" height="40" fill="#3a86ff"/><rect x="155" y="160" width="70" height="40" fill="#3ddc97"/>
+        <rect x="120" y="120" width="70" height="40" fill="#9b5de5"/>
+        <!-- hammer -->
+        <path d="M250 110 L190 200" stroke-width="10"/>
+        <rect x="235" y="85" width="55" height="30" fill="#ff8fc7" transform="rotate(35 262 100)"/>
+        <text x="130" y="285" font-family="Jua, sans-serif" font-size="36" text-anchor="middle" fill="#1b1b1b" stroke="none">Bau = 짓다</text>
+        <text x="330" y="190" font-family="Jua, sans-serif" font-size="80" text-anchor="middle" fill="#1b1b1b" stroke="none">+</text>
+        <!-- big house -->
+        <rect x="420" y="150" width="160" height="100" fill="#ffd23f"/>
+        <path d="M400 155 L500 70 L600 155Z" fill="#ff4f4f"/>
+        <rect x="485" y="190" width="30" height="60" fill="#9b5de5"/>
+        <rect x="435" y="170" width="30" height="30" fill="#fff"/><rect x="535" y="170" width="30" height="30" fill="#fff"/>
+        <path d="M545 90v-35h22v50" fill="#3a86ff"/>
+        <text x="500" y="285" font-family="Jua, sans-serif" font-size="36" text-anchor="middle" fill="#1b1b1b" stroke="none">Haus = 집</text>
+        <text x="670" y="170" font-family="Jua, sans-serif" font-size="70" text-anchor="middle" fill="#1b1b1b" stroke="none">=</text>
+        <text x="710" y="230" font-family="Jua, sans-serif" font-size="30" text-anchor="middle" fill="#1b1b1b" stroke="none">집 짓기</text>
+        <path d="M20 40 l15 -15 l15 15 l15 -15 l15 15" fill="none" stroke="#ff4f4f"/>
+        <circle cx="700" cy="50" r="12" fill="#ffd23f"/>
+      </g>
+    </svg>
+    <figcaption>Bau(짓다) + Haus(집) = 바우하우스, '집 짓기'!</figcaption>
+  </figure>
+
+  <div class="card c-mint">
+    <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M60 40 h80 l-10 75 h-60Z" fill="#3a86ff"/>
+        <path d="M140 55 h22 q22 0 22 25 t-22 25 h-18" fill="none" stroke-width="8"/>
+        <path d="M70 60 h60" stroke="#fff"/>
+      </g>
+    </svg>
+    <h3>🧩 "모양은 쓰임을 따라간다"</h3>
+    <p>바우하우스의 가장 유명한 생각이에요. 물건은 '어떻게 쓰는지'를 먼저 생각해서 모양을 정해요. 쓸모없는 장식은 빼고, 꼭 필요한 모양만 남기는 거예요.</p>
+  </div>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="손잡이 없는 컵과 손잡이 있는 컵 비교">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="760" height="320" fill="#fff8e6" stroke="none"/>
+        <path d="M380 20 v280" stroke-dasharray="4 14"/>
+        <!-- pretty cup no handle, spiky -->
+        <path d="M130 100 h120 l-12 130 h-96Z" fill="#ff8fc7"/>
+        <path d="M130 100 l-20 -35 l30 15 l20 -40 l25 40 l30 -15 l-20 35" fill="#ffd23f"/>
+        <circle cx="170" cy="150" r="10" fill="#3a86ff"/><circle cx="210" cy="190" r="10" fill="#3ddc97"/>
+        <path d="M150 215 q10 -12 20 0 t20 0" fill="none"/>
+        <path d="M290 70 l30 30 M320 70 l-30 30" stroke="#ff4f4f" stroke-width="10"/>
+        <text x="190" y="280" font-family="Jua, sans-serif" font-size="30" text-anchor="middle" fill="#1b1b1b" stroke="none">예쁘기만 해요 😵 뜨거워!</text>
+        <!-- good cup -->
+        <path d="M500 100 h120 l-12 130 h-96Z" fill="#3a86ff"/>
+        <path d="M620 125 h20 q40 0 40 40 t-40 40 h-18" fill="none" stroke-width="12"/>
+        <path d="M620 125 h20 q40 0 40 40 t-40 40 h-18" fill="none" stroke="#ffd23f" stroke-width="3"/>
+        <path d="M520 130 h80" stroke="#fff"/>
+        <path d="M530 80 q-10 -20 5 -35 M560 80 q-10 -20 5 -35 M590 80 q-10 -20 5 -35" fill="none" stroke-width="4"/>
+        <circle cx="710" cy="60" r="28" fill="#3ddc97"/><path d="M696 60 l10 12 l20 -22" fill="none" stroke-width="8"/>
+        <text x="570" y="280" font-family="Jua, sans-serif" font-size="30" text-anchor="middle" fill="#1b1b1b" stroke="none">손잡이가 있어요 😊 쓰기 좋아!</text>
+      </g>
+    </svg>
+    <figcaption>모양은 쓰임을 따라가요. 손잡이 있는 컵이 정답!</figcaption>
+  </figure>
+
+  <div class="card c-pink">
+    <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="50" cy="70" r="32" fill="#ff4f4f"/>
+        <rect x="90" y="40" width="60" height="60" fill="#ffd23f"/>
+        <path d="M165 105 L190 40 L215 105Z" fill="#3a86ff" transform="translate(-15 0)"/>
+      </g>
+    </svg>
+    <h3>✨ 단순하고 쓸모 있는 디자인</h3>
+    <p>동그라미, 네모, 세모 같은 <span class="word">기본 도형</span>을 레고 블록처럼 써서 깔끔하고 튼튼한 물건을 만들었어요.</p>
+  </div>
+
+  <div class="tip">💡 <b>알고 있나요?</b> 학생들은 학교의 가구와 조명도 직접 만들었어요. 학교가 곧 커다란 작업실이었답니다!</div>
+</section>
+
+<section id="history" class="page">
+  <h2 class="sec-title"><span class="num">2</span> 바우하우스 이야기 📜</h2>
+  <p class="lead">바우하우스는 14년 정도 이어졌어요. 어디로 옮겨 다녔는지 따라가 봐요!</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="바이마르에서 데사우, 베를린을 거쳐 세계로 퍼진 바우하우스 여행 지도">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="760" height="320" fill="#eaf7ff" stroke="none"/>
+        <path d="M110 215 C190 120 250 250 330 165 C390 105 430 160 480 110" fill="none" stroke-dasharray="4 14" stroke-width="7"/>
+        <!-- Weimar -->
+        <circle cx="90" cy="215" r="40" fill="#ff4f4f"/><text x="90" y="224" font-family="Jua, sans-serif" font-size="26" text-anchor="middle" fill="#fff" stroke="none">1919</text>
+        <text x="90" y="285" font-family="Jua, sans-serif" font-size="28" text-anchor="middle" fill="#1b1b1b" stroke="none">바이마르</text>
+        <!-- Dessau -->
+        <circle cx="270" cy="200" r="40" fill="#ffd23f"/><text x="270" y="209" font-family="Jua, sans-serif" font-size="26" text-anchor="middle" fill="#1b1b1b" stroke="none">1925</text>
+        <text x="270" y="285" font-family="Jua, sans-serif" font-size="28" text-anchor="middle" fill="#1b1b1b" stroke="none">데사우</text>
+        <!-- Berlin -->
+        <circle cx="430" cy="140" r="40" fill="#3a86ff"/><text x="430" y="149" font-family="Jua, sans-serif" font-size="26" text-anchor="middle" fill="#fff" stroke="none">1932</text>
+        <text x="430" y="215" font-family="Jua, sans-serif" font-size="28" text-anchor="middle" fill="#1b1b1b" stroke="none">베를린</text>
+        <!-- closed door -->
+        <rect x="520" y="60" width="70" height="105" fill="#9b5de5"/><circle cx="575" cy="115" r="6" fill="#ffd23f"/>
+        <path d="M530 75 l50 75 M580 75 l-50 75" stroke="#fff" stroke-width="6"/>
+        <text x="555" y="195" font-family="Jua, sans-serif" font-size="26" text-anchor="middle" fill="#1b1b1b" stroke="none">1933 문 닫음 😢</text>
+        <!-- globe + plane -->
+        <circle cx="670" cy="215" r="48" fill="#3ddc97"/>
+        <path d="M622 215 h96 M670 167 q-30 48 0 96 M670 167 q30 48 0 96" fill="none" stroke-width="4"/>
+        <path d="M600 90 l60 -18 l-20 22 l30 8 l-45 5 l-10 20 l-5 -22Z" fill="#ffd23f" transform="translate(30 -10)"/>
+        <path d="M600 130 q-30 5 -40 -10" fill="none" stroke-dasharray="3 10"/>
+        <text x="670" y="285" font-family="Jua, sans-serif" font-size="28" text-anchor="middle" fill="#1b1b1b" stroke="none">세계로 퍼짐 🌍</text>
+        <path d="M20 40 q15 -18 30 0 t30 0 t30 0" fill="none" stroke="#ff8fc7"/>
+      </g>
+    </svg>
+    <figcaption>바이마르 → 데사우 → 베를린 → 문을 닫고 세계로!</figcaption>
+  </figure>
+
+  <ol class="timeline">
+    <li><b class="year">1919</b><span>바이마르에서 건축가 발터 그로피우스가 처음 문을 열었어요. 🎉</span></li>
+    <li><b class="year">1925</b><span>학교를 데사우로 옮겼어요. 🚚</span></li>
+    <li><b class="year">1926</b><span>데사우에 유리 벽이 많은 새 학교 건물이 완성됐어요. 지금도 구경할 수 있어요. 🏢</span></li>
+    <li><b class="year">1932</b><span>상황이 어려워져 베를린으로 다시 옮겼어요.</span></li>
+    <li><b class="year">1933</b><span>정부가 자유로운 생각을 싫어해 압박했고, 결국 문을 닫았어요. 😢</span></li>
+    <li><b class="year">그 뒤</b><span>선생님과 학생들이 미국 등 여러 나라로 가서 생각을 퍼뜨렸어요. 🌍</span></li>
+  </ol>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="데사우 바우하우스 건물 그림">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="760" height="320" fill="#fff8e6" stroke="none"/>
+        <circle cx="680" cy="55" r="30" fill="#ffd23f"/>
+        <path d="M580 60 q15 -15 30 0 q15 -15 30 0" fill="none" stroke="#3a86ff"/>
+        <!-- flat roof -->
+        <rect x="90" y="55" width="540" height="18" fill="#1b1b1b"/>
+        <!-- main glass block -->
+        <rect x="90" y="73" width="330" height="205" fill="#d7ecff"/>
+        <path d="M145 73v205M200 73v205M255 73v205M310 73v205M365 73v205M90 118h330M90 163h330M90 208h330M90 243h330" stroke-width="4"/>
+        <rect x="200" y="118" width="55" height="45" fill="#ffd23f"/><rect x="310" y="208" width="55" height="35" fill="#ff8fc7"/>
+        <!-- wing -->
+        <rect x="420" y="105" width="210" height="173" fill="#fff"/>
+        <rect x="445" y="130" width="60" height="30" fill="#d7ecff"/><rect x="525" y="130" width="60" height="30" fill="#d7ecff"/>
+        <rect x="445" y="185" width="60" height="30" fill="#d7ecff"/><rect x="525" y="185" width="60" height="30" fill="#d7ecff"/>
+        <rect x="490" y="235" width="50" height="43" fill="#ff4f4f"/>
+        <!-- vertical letters -->
+        <rect x="620" y="80" width="60" height="200" fill="#3a86ff"/>
+        <text font-family="Jua, sans-serif" font-size="30" fill="#fff" stroke="none" text-anchor="middle"><tspan x="650" y="110">B</tspan><tspan x="650" y="140">A</tspan><tspan x="650" y="170">U</tspan><tspan x="650" y="200">H</tspan><tspan x="650" y="230">A</tspan><tspan x="650" y="260">U</tspan></text>
+        <path d="M40 285 H720" stroke-width="6"/>
+        <circle cx="40" cy="250" r="10" fill="#3ddc97"/><path d="M40 260v25"/>
+      </g>
+    </svg>
+    <figcaption>데사우 학교 건물: 납작한 지붕, 커다란 유리창, 세로 글씨 BAUHAUS</figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="card c-purple">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="150" cy="75" r="42" fill="#3ddc97"/>
+          <path d="M108 75h84M150 33q-24 42 0 84M150 33q24 42 0 84" fill="none" stroke-width="4"/>
+          <path d="M25 40 q20 -10 30 5 M20 85 q20 -10 40 0 M30 115 q20 -10 40 0" fill="none" stroke="#ffd23f" stroke-width="7"/>
+        </g>
+      </svg>
+      <h3>🧳 학교는 사라져도 생각은 남아요</h3>
+      <p>그 생각은 세계 곳곳의 학교, 건물, 의자와 책상 디자인으로 이어졌어요.</p>
+    </div>
+    <div class="card c-yellow">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="40" cy="85" r="24" fill="#ff4f4f"/><circle cx="110" cy="55" r="24" fill="#3a86ff"/><circle cx="180" cy="85" r="24" fill="#3ddc97"/>
+          <path d="M60 75 L92 62 M130 62 L160 75" stroke-dasharray="3 9"/>
+        </g>
+      </svg>
+      <h3>🏙️ 세 도시, 세 번의 이야기</h3>
+      <p>바이마르, 데사우, 베를린을 거치며 바우하우스는 조금씩 달라졌어요.</p>
+    </div>
+  </div>
+
+  <div class="tip">💡 <b>알고 있나요?</b> 바이마르와 데사우의 건물들은 지금 <span class="word">세계유산</span>으로 보호받고 있어요!</div>
+</section>
+
+<section id="people" class="page">
+  <h2 class="sec-title"><span class="num">3</span> 멋진 선생님들 🧑‍🏫</h2>
+  <p class="lead">재주 많은 선생님들이 모여 있었어요. 누가 어떤 일을 했는지 만나 볼까요?</p>
+
+  <div class="grid">
+    <div class="person card c-red">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="55" y="45" width="110" height="80" fill="#ffd23f"/>
+          <rect x="75" y="15" width="40" height="30" fill="#3a86ff"/>
+          <rect x="68" y="62" width="24" height="22" fill="#fff"/><rect x="104" y="62" width="24" height="22" fill="#fff"/><rect x="140" y="62" width="14" height="22" fill="#fff"/>
+          <rect x="95" y="95" width="30" height="30" fill="#9b5de5"/>
+        </g>
+      </svg>
+      <div class="avatar">🏛️</div>
+      <h3>발터 그로피우스</h3>
+      <p class="tag">바우하우스를 세운 건축가</p>
+      <p>1919년 첫 교장 선생님이에요. 미술과 기술을 합치는 학교를 꿈꾸었어요.</p>
+    </div>
+    <div class="person card c-yellow">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="80" cy="70" r="45" fill="#ff4f4f"/>
+          <circle cx="80" cy="70" r="22" fill="#ffd23f"/>
+          <path d="M125 120 L160 30 L195 120Z" fill="#3a86ff"/>
+          <circle cx="170" cy="95" r="10" fill="#3ddc97"/>
+          <path d="M20 125 L190 20" stroke-width="4"/>
+          <path d="M30 20 q10 -10 20 0 t20 0" fill="none" stroke="#9b5de5"/>
+        </g>
+      </svg>
+      <div class="avatar">🎨</div>
+      <h3>바실리 칸딘스키</h3>
+      <p class="tag">색과 모양의 화가</p>
+      <p>러시아에서 온 화가예요. 동그라미, 선, 세모로 음악을 그렸어요. 소리가 보이는 그림 같지요!</p>
+    </div>
+    <div class="person card c-blue">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round">
+          <rect x="40" y="15" width="35" height="35" fill="#ff4f4f"/><rect x="75" y="15" width="35" height="35" fill="#ffd23f"/><rect x="110" y="15" width="35" height="35" fill="#3ddc97"/><rect x="145" y="15" width="35" height="35" fill="#9b5de5"/>
+          <rect x="40" y="50" width="35" height="35" fill="#3a86ff"/><rect x="75" y="50" width="35" height="35" fill="#ff8fc7"/><rect x="110" y="50" width="35" height="35" fill="#ff4f4f"/><rect x="145" y="50" width="35" height="35" fill="#ffd23f"/>
+          <rect x="40" y="85" width="35" height="35" fill="#3ddc97"/><rect x="75" y="85" width="35" height="35" fill="#9b5de5"/><rect x="110" y="85" width="35" height="35" fill="#3a86ff"/><rect x="145" y="85" width="35" height="35" fill="#ff8fc7"/>
+        </g>
+      </svg>
+      <div class="avatar">🧚</div>
+      <h3>파울 클레</h3>
+      <p class="tag">동화 같은 그림 화가</p>
+      <p>스위스 출신 화가예요. 장난스러운 선과 따뜻한 색으로 동화책 같은 그림을 그렸어요.</p>
+    </div>
+    <div class="person card c-pink">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round">
+          <path d="M110 70 L110 8 A62 62 0 0 1 163.7 39Z" fill="#ff4f4f"/>
+          <path d="M110 70 L163.7 39 A62 62 0 0 1 172 70Z" fill="#ff8a3d"/>
+          <path d="M110 70 L172 70 A62 62 0 0 1 163.7 101Z" fill="#ffd23f"/>
+          <path d="M110 70 L163.7 101 A62 62 0 0 1 141 123.7Z" fill="#c5e84a"/>
+          <path d="M110 70 L141 123.7 A62 62 0 0 1 110 132Z" fill="#3ddc97"/>
+          <path d="M110 70 L110 132 A62 62 0 0 1 79 123.7Z" fill="#2ec4d6"/>
+          <path d="M110 70 L79 123.7 A62 62 0 0 1 56.3 101Z" fill="#3a86ff"/>
+          <path d="M110 70 L56.3 101 A62 62 0 0 1 48 70Z" fill="#5b5be5"/>
+          <path d="M110 70 L48 70 A62 62 0 0 1 56.3 39Z" fill="#9b5de5"/>
+          <path d="M110 70 L56.3 39 A62 62 0 0 1 79 16.3Z" fill="#d45de5"/>
+          <path d="M110 70 L79 16.3 A62 62 0 0 1 110 8Z" fill="#ff8fc7"/>
+          <circle cx="110" cy="70" r="14" fill="#fff" stroke-width="4"/>
+          <circle cx="110" cy="70" r="62" fill="none" stroke-width="5"/>
+        </g>
+      </svg>
+      <div class="avatar">🌈</div>
+      <h3>요하네스 이텐</h3>
+      <p class="tag">색상환 선생님</p>
+      <p>신입생 기초 수업을 만든 선생님이에요. 색을 동그랗게 늘어놓은 <span class="word">색상환</span>으로 색을 가르쳤어요.</p>
+    </div>
+    <div class="person card c-mint">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="105" cy="82" r="42" fill="#d9dee6"/>
+          <path d="M80 42 h50 v-8 q-25 -14 -50 0Z" fill="#ffd23f"/>
+          <circle cx="105" cy="26" r="7" fill="#ff4f4f"/>
+          <path d="M145 70 q40 -5 40 22 q0 20 -35 20" fill="none" stroke-width="8"/>
+          <path d="M65 78 L30 55 L28 70 L62 95Z" fill="#d9dee6"/>
+          <path d="M80 75 q-6 20 6 28" fill="none" stroke="#fff"/>
+        </g>
+      </svg>
+      <div class="avatar">🫖</div>
+      <h3>마리안네 브란트</h3>
+      <p class="tag">금속 주전자 디자이너</p>
+      <p>반짝이는 주전자와 찻잔 세트를 디자인했어요. 동그랗고 쓰기 편해서 지금도 유명해요.</p>
+    </div>
+    <div class="person card c-purple">
+      <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round">
+          <rect x="30" y="15" width="160" height="110" fill="#fff"/>
+          <path d="M30 15h160v18H30Z" fill="#ff4f4f"/><path d="M30 33h160v18H30Z" fill="#ffd23f"/><path d="M30 51h160v18H30Z" fill="#3a86ff"/><path d="M30 69h160v18H30Z" fill="#ff8fc7"/><path d="M30 87h160v18H30Z" fill="#3ddc97"/><path d="M30 105h160v20H30Z" fill="#ffd23f"/>
+          <path d="M70 15v110M110 15v110M150 15v110" stroke="#1b1b1b" stroke-width="6" stroke-dasharray="8 8" opacity=".7"/>
+        </g>
+      </svg>
+      <div class="avatar">🧵</div>
+      <h3>군타 슈퇼츨</h3>
+      <p class="tag">베 짜기 공방의 여성 마스터</p>
+      <p>천 짜는 공방을 이끌며 색과 무늬가 재미있는 천을 만들었어요. 여성 마스터는 그때 아주 멋진 일이었어요.</p>
+    </div>
+  </div>
+
+  <div class="card c-blue person">
+    <svg class="mini" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="35" y="35" width="150" height="75" fill="#d7ecff"/>
+        <path d="M35 35 L55 18 H205 L185 35Z" fill="#fff"/><path d="M185 35 L205 18 V93 L185 110Z" fill="#9fc8f5"/>
+        <path d="M85 35v75M135 35v75" stroke-width="4"/>
+        <rect x="30" y="110" width="160" height="8" fill="#1b1b1b"/>
+        <text x="110" y="82" font-family="Jua, sans-serif" font-size="22" text-anchor="middle" fill="#1b1b1b" stroke="none">적을수록 좋다</text>
+      </g>
+    </svg>
+    <div class="avatar">🏢</div>
+    <h3>미스 반 데어 로에</h3>
+    <p class="tag">마지막 교장 선생님</p>
+    <p>"<span class="word">Less is more</span>", 즉 "적을수록 좋다"로 유명해요. 불필요한 것을 빼고 꼭 필요한 것만 남기면 더 아름답다는 뜻이에요.</p>
+  </div>
+
+  <div class="tip">💡 <b>알고 있나요?</b> 선생님을 '마스터'라고 불렀어요. 학생과 함께 만들면서 배우는 방식이었답니다!</div>
+</section>
+
+<section id="shapes" class="page">
+  <h2 class="sec-title"><span class="num">4</span> 동그라미·세모·네모와 빨강·노랑·파랑 </h2>
+  <p class="lead">아주 간단한 모양과 색으로 멋진 것을 만들 수 있다고 믿었어요!</p>
+
+  <figure class="figure"><svg viewBox="0 0 760 320" role="img" aria-label="노란 세모, 빨간 네모, 파란 동그라미">
+    <rect x="0" y="0" width="760" height="320" fill="#fff8e6"/>
+    <g stroke="#1b1b1b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <polygon points="130,50 220,210 40,210" fill="#ffd23f"/>
+      <rect x="290" y="75" width="150" height="150" fill="#ff4f4f"/>
+      <circle cx="620" cy="150" r="80" fill="#3a86ff"/>
+      <path d="M30 262 q12 -14 24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#ff8fc7"/>
+      <path d="M560 262 q12 -14 24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#3ddc97"/>
+    </g>
+    <g fill="#9b5de5" stroke="#1b1b1b" stroke-width="3"><circle cx="250" cy="40" r="9"/><circle cx="480" cy="50" r="9"/><circle cx="500" cy="270" r="9"/><circle cx="250" cy="270" r="9"/></g>
+    <g font-family="Jua, sans-serif" font-size="30" text-anchor="middle" fill="#1b1b1b">
+      <text x="130" y="258">노란 세모</text><text x="365" y="272">빨간 네모</text><text x="620" y="272">파란 동그라미</text>
+    </g>
+  </svg><figcaption>세모는 노랑, 네모는 빨강, 동그라미는 파랑!</figcaption></figure>
+
+  <div class="grid">
+    <div class="card c-yellow"><div class="icon">🔺</div><h3>세모는 노랑!</h3><p>화가 <b>칸딘스키</b> 선생님은 세모를 보면 반짝이는 노란색이 떠오른다고 했어요.</p></div>
+    <div class="card c-red"><div class="icon">🟥</div><h3>네모는 빨강!</h3><p>네모는 튼튼해서 빨간색과 어울린다고 생각했어요.</p></div>
+    <div class="card c-blue"><div class="icon">🔵</div><h3>동그라미는 파랑!</h3><p>동그라미는 부드러워서 시원한 파란색과 어울린다고 했어요.</p></div>
+  </div>
+
+  <div class="tip">💡 <b>알고 있나요?</b> 칸딘스키 선생님은 학생들에게 <span class="word">설문</span>을 했어요. 설문은 여러 사람에게 같은 질문을 해서 생각을 모으는 일이에요. 많은 사람이 세모는 노랑, 네모는 빨강, 동그라미는 파랑이라고 답했대요.</div>
+
+  <div class="shape-game"><p>칸딘스키 선생님처럼 모양에 어울리는 색을 골라 보세요! 모양을 누르면 색이 바뀌어요.</p><div class="shape-row"><div class="shape tri" data-shape="tri"></div><div class="shape sq" data-shape="sq"></div><div class="shape ci" data-shape="ci"></div></div><button class="btn" id="checkShapes">칸딘스키 정답 보기</button><p id="shapeResult"></p></div>
+
+  <figure class="figure"><svg viewBox="0 0 760 320" role="img" aria-label="도형으로 만든 집, 로봇, 고양이">
+    <rect width="760" height="320" fill="#eaf3ff"/>
+    <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- house -->
+      <rect x="45" y="140" width="150" height="110" fill="#ffd23f"/>
+      <polygon points="30,145 120,60 210,145" fill="#ff4f4f"/>
+      <rect x="100" y="190" width="40" height="60" fill="#3a86ff"/>
+      <circle cx="120" cy="115" r="14" fill="#fff"/>
+      <!-- robot -->
+      <rect x="300" y="60" width="100" height="80" fill="#3a86ff"/>
+      <rect x="285" y="150" width="130" height="100" fill="#ff4f4f"/>
+      <circle cx="327" cy="95" r="14" fill="#ffd23f"/><circle cx="373" cy="95" r="14" fill="#ffd23f"/>
+      <line x1="350" y1="60" x2="350" y2="32"/><circle cx="350" cy="26" r="9" fill="#3ddc97"/>
+      <rect x="245" y="160" width="30" height="70" fill="#9b5de5"/><rect x="425" y="160" width="30" height="70" fill="#9b5de5"/>
+      <polygon points="350,172 375,215 325,215" fill="#ffd23f"/>
+      <!-- cat -->
+      <polygon points="520,95 535,45 565,85" fill="#ff8fc7"/><polygon points="600,85 630,45 640,95" fill="#ff8fc7"/>
+      <circle cx="580" cy="120" r="55" fill="#ffd23f"/>
+      <ellipse cx="580" cy="215" rx="70" ry="45" fill="#ff8fc7"/>
+      <polygon points="578,125 566,140 590,140" fill="#ff4f4f" stroke-width="3"/>
+      <circle cx="560" cy="108" r="6" fill="#1b1b1b"/><circle cx="600" cy="108" r="6" fill="#1b1b1b"/>
+      <path d="M650 215 q50 -10 40 -70" fill="none"/>
+    </g>
+    <g font-family="Jua, sans-serif" font-size="28" text-anchor="middle" fill="#1b1b1b"><text x="120" y="290">집</text><text x="350" y="290">로봇</text><text x="595" y="290">고양이</text></g>
+  </svg><figcaption>도형으로 무엇이든 만들 수 있어요</figcaption></figure>
+
+  <div class="grid">
+    <div class="card c-purple"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="삼원색 겹친 원">
+      <g stroke="#1b1b1b" stroke-width="5" style="mix-blend-mode:multiply"><circle cx="85" cy="55" r="42" fill="#ff4f4f" fill-opacity=".8"/><circle cx="135" cy="55" r="42" fill="#ffd23f" fill-opacity=".8"/><circle cx="110" cy="95" r="42" fill="#3a86ff" fill-opacity=".8"/></g></svg>
+      <h3>삼원색의 마법</h3><p>빨강, 노랑, 파랑을 <span class="word">삼원색</span>이라고 해요. 섞으면 보라, 초록, 주황이 나와요.</p></div>
+    <div class="card c-mint"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="소문자 bauhaus">
+      <rect x="5" y="5" width="210" height="130" fill="#fff" stroke="#1b1b1b" stroke-width="4"/>
+      <g fill="none" stroke="#1b1b1b" stroke-width="6" stroke-linecap="round">
+        <line x1="22" y1="40" x2="22" y2="100"/><circle cx="37" cy="85" r="15" stroke="#ff4f4f"/>
+        <circle cx="75" cy="85" r="15" stroke="#3a86ff"/><line x1="90" y1="70" x2="90" y2="100"/>
+        <path d="M110 70 v20 a13 13 0 0 0 26 0 v-20" stroke="#ffd23f"/>
+        <path d="M160 72 q-10 -3 -10 6 q0 8 12 8 q12 2 -2 14 q-8 4 -14 -2" stroke="#9b5de5" stroke-width="5"/>
+      </g>
+      <text x="110" y="124" font-family="Jua, sans-serif" font-size="14" text-anchor="middle" fill="#1b1b1b">bauhaus</text></svg>
+      <h3>소문자만 쓰는 글자</h3><p>큰 글자 없이 작은 소문자만, 꾸밈없는 <span class="word">글꼴</span>(글자 모양)을 골랐어요.</p></div>
+  </div>
+</section>
+
+<section id="works" class="page">
+  <h2 class="sec-title"><span class="num">5</span> 유명한 작품들 </h2>
+  <p class="lead">건물, 의자, 램프, 장난감까지! 하나씩 만나 봐요.</p>
+
+  <div class="grid">
+    <div class="card c-blue"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="유리창 건물">
+      <rect x="25" y="20" width="170" height="105" fill="#fff" stroke="#1b1b1b" stroke-width="5"/>
+      <g fill="#3a86ff" stroke="#1b1b1b" stroke-width="3"><rect x="35" y="30" width="36" height="22"/><rect x="92" y="30" width="36" height="22"/><rect x="149" y="30" width="36" height="22"/><rect x="35" y="62" width="36" height="22"/><rect x="92" y="62" width="36" height="22"/><rect x="149" y="62" width="36" height="22"/><rect x="35" y="94" width="36" height="22"/><rect x="92" y="94" width="36" height="22"/><rect x="149" y="94" width="36" height="22"/></g>
+      <rect x="10" y="125" width="200" height="10" fill="#ffd23f" stroke="#1b1b1b" stroke-width="4"/></svg>
+      <h3>데사우 바우하우스 건물</h3><p>독일 데사우의 학교예요. 벽 전체가 큰 유리창이라 교실이 아주 환했어요.</p></div>
+    <div class="card c-red"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="쇠파이프 의자">
+      <g fill="none" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 20 L70 80 L150 80 L150 125 M70 80 L50 125 M150 80 L175 40"/></g>
+      <g fill="none" stroke="#ddd" stroke-width="3" stroke-linecap="round"><path d="M60 20 L70 80 L150 80 L175 40" opacity="0"/></g>
+      <path d="M62 28 L70 72 L150 72 L170 44 L150 78 L72 78 Z" fill="#ff4f4f" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M70 80 L150 80" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round"/></svg>
+      <h3>바실리 의자</h3><p><b>마르셀 브로이어</b>가 자전거 손잡이의 구부린 <span class="word">쇠파이프</span>를 보고 만들었어요. 이름은 친구 칸딘스키(바실리)에게서 왔어요.</p></div>
+    <div class="card c-yellow"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="둥근 유리 램프">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="110" cy="50" r="38" fill="#fff6c8"/><circle cx="110" cy="50" r="14" fill="#ffd23f"/>
+        <line x1="110" y1="88" x2="110" y2="118"/><ellipse cx="110" cy="124" rx="40" ry="9" fill="#3a86ff"/></g>
+      <g stroke="#ff4f4f" stroke-width="4" stroke-linecap="round"><line x1="40" y1="20" x2="52" y2="30"/><line x1="180" y1="20" x2="168" y2="30"/><line x1="30" y1="55" x2="45" y2="55"/><line x1="190" y1="55" x2="175" y2="55"/></g></svg>
+      <h3>바겐펠트 램프</h3><p>빌헬름 바겐펠트가 칼 야코프 유커와 함께 1924년에 만들었어요. 동그란 유리 갓과 곧은 기둥, 동그라미와 선만으로 만들었어요.</p></div>
+    <div class="card c-mint"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="찻주전자">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150 55 q50 -5 35 40" fill="none" stroke-width="12" stroke="#3b2a20"/>
+        <path d="M40 75 a70 55 0 0 0 110 0 Z" fill="#c8d0d8"/>
+        <path d="M60 75 a50 38 0 0 1 70 0 Z" fill="#c8d0d8"/>
+        <circle cx="95" cy="32" r="8" fill="#3b2a20"/>
+        <path d="M42 78 L18 55" stroke-width="8"/></g>
+      <path d="M62 90 q20 20 50 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      <h3>브란트 찻주전자</h3><p><b>마리안네 브란트</b>가 만들었어요. 반짝이는 금속의 반달 몸통에 검은 나무 손잡이가 달렸어요.</p></div>
+    <div class="card c-pink"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="블록으로 만든 배">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round">
+        <path d="M25 85 H195 L170 120 H50 Z" fill="#ff4f4f"/>
+        <rect x="70" y="52" width="50" height="33" fill="#ffd23f"/><rect x="125" y="62" width="35" height="23" fill="#3a86ff"/>
+        <rect x="87" y="28" width="16" height="24" fill="#3ddc97"/><polygon points="130,62 160,62 145,40" fill="#9b5de5" transform="translate(0,0)"/></g>
+      <path d="M10 128 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#3a86ff" stroke-width="4"/></svg>
+      <h3>쌓기 놀이 배 장난감</h3><p><b>알마 지드호프-부셔</b>가 1923년에 만든 나무 장난감! 빨강, 노랑, 파랑 조각을 쌓아요.</p></div>
+    <div class="card c-purple"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="하얀 건물과 둥근 발코니">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round">
+        <rect x="15" y="50" width="60" height="75" fill="#fff"/><rect x="85" y="25" width="55" height="100" fill="#fff"/><rect x="150" y="60" width="58" height="65" fill="#fff"/>
+        <path d="M85 60 h-14 a12 12 0 0 0 0 24 h14" fill="#fff" transform="translate(-4,0)"/>
+        <path d="M140 80 h14 a12 12 0 0 1 0 24 h-14" fill="#fff"/>
+        <path d="M15 70 h-6 a10 10 0 0 0 0 20 h6" fill="#fff"/></g>
+      <g fill="#3a86ff" stroke="#1b1b1b" stroke-width="3"><rect x="30" y="65" width="14" height="16"/><rect x="100" y="40" width="14" height="16"/><rect x="100" y="80" width="14" height="16"/><rect x="165" y="75" width="14" height="16"/></g>
+      <line x1="0" y1="127" x2="220" y2="127" stroke="#1b1b1b" stroke-width="5"/></svg>
+      <h3>텔아비브 '하얀 도시'</h3><p>이스라엘의 이 도시에는 하얀 바우하우스 건물이 아주 많아요. 세계가 지켜야 할 소중한 곳이에요.</p></div>
+  </div>
+
+  <figure class="figure"><svg viewBox="0 0 760 320" role="img" aria-label="자전거 핸들이 의자로 바뀌는 그림">
+    <rect width="760" height="320" fill="#fff0f7"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- handlebar -->
+      <path d="M60 120 q-20 -40 20 -50 M200 120 q20 -40 -20 -50 M60 120 q70 50 140 0" stroke="#3a86ff"/>
+      <line x1="130" y1="165" x2="130" y2="230"/><circle cx="130" cy="250" r="25" stroke-width="6"/>
+      <!-- arrow -->
+      <path d="M290 150 H430 M400 118 L435 150 L400 182" stroke="#ff4f4f" stroke-width="10"/>
+      <!-- chair -->
+      <path d="M545 70 L555 160 L680 160 L680 260 M555 160 L525 260 M680 160 L710 100" stroke="#1b1b1b"/>
+    </g>
+    <path d="M550 85 L558 150 L680 150 L705 108 L682 166 L552 166 Z" fill="#ff4f4f" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+    <g fill="#ffd23f" stroke="#1b1b1b" stroke-width="3"><circle cx="330" cy="60" r="9"/><circle cx="400" cy="250" r="9"/><circle cx="470" cy="60" r="9"/></g>
+    <g font-family="Jua, sans-serif" font-size="32" text-anchor="middle" fill="#1b1b1b"><text x="130" y="310">자전거 핸들</text><text x="360" y="110">아이디어!</text><text x="620" y="310">의자!</text></g>
+  </svg><figcaption>자전거 핸들 → 의자! 구부린 쇠파이프가 의자가 되었어요</figcaption></figure>
+
+  <div class="tip">💡 <b>알고 있나요?</b> 바실리 의자가 처음 나왔을 때 사람들은 "의자가 철로 되어 있다니!" 하고 깜짝 놀랐대요. 지금은 많은 집과 가게에서 쓰는 <span class="word">디자인</span> 의자예요.</div>
+</section>
+
+<section id="today" class="page">
+  <h2 class="sec-title"><span class="num">6</span> 우리 주변의 바우하우스 </h2>
+  <p class="lead">100년도 더 된 이야기지만 지금 우리 곁에도 살아 있어요. 찾아볼까요?</p>
+
+  <figure class="figure"><svg viewBox="0 0 760 320" role="img" aria-label="옛날과 오늘 비교">
+    <rect width="380" height="320" fill="#fff6d6"/><rect x="380" width="380" height="320" fill="#e6f0ff"/>
+    <line x1="380" y1="0" x2="380" y2="320" stroke="#1b1b1b" stroke-width="6" stroke-dasharray="14 10"/>
+    <g font-family="Jua, sans-serif" fill="#1b1b1b" text-anchor="middle">
+      <text x="190" y="38" font-size="28">그때 바우하우스</text><text x="570" y="38" font-size="28">오늘</text>
+      <text x="100" y="300" font-size="20">램프</text><text x="280" y="300" font-size="20">의자</text>
+      <text x="480" y="300" font-size="20">스탠드</text><text x="640" y="300" font-size="20">의자</text></g>
+    <g stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- old lamp -->
+      <circle cx="100" cy="120" r="38" fill="#fff6c8"/><line x1="100" y1="158" x2="100" y2="240"/><ellipse cx="100" cy="248" rx="40" ry="9" fill="#3a86ff"/>
+      <!-- old chair -->
+      <path d="M245 90 L255 190 L315 190 L315 255 M255 190 L235 255 M315 190 L335 130" fill="none" stroke-width="7"/>
+      <path d="M248 100 L256 180 L315 180 L333 140 L318 188 L258 188 Z" fill="#ff4f4f" stroke-width="4"/>
+      <!-- new stand -->
+      <path d="M440 245 H520 M480 245 V150 L520 95" fill="none" stroke-width="7"/>
+      <path d="M500 80 L560 80 L545 125 L515 125 Z" fill="#ffd23f"/>
+      <!-- new chair -->
+      <path d="M610 120 Q610 100 640 100 H670 V190 H610 Z" fill="#9b5de5"/><rect x="605" y="190" width="70" height="22" fill="#3ddc97"/>
+      <path d="M615 212 L605 255 M665 212 L675 255" fill="none" stroke-width="7"/>
+      <!-- arrow -->
+      <path d="M345 270 H415" stroke="#ff4f4f" stroke-width="0"/>
+    </g>
+    <path d="M345 60 H415 M395 42 L417 60 L395 78" fill="none" stroke="#ff4f4f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><figcaption>100년 전 모양이 오늘의 물건에도 살아 있어요</figcaption></figure>
+
+  <figure class="figure"><svg viewBox="0 0 760 320" role="img" aria-label="스마트폰 아이콘 모음">
+    <rect width="760" height="320" fill="#fff"/>
+    <rect x="230" y="12" width="300" height="296" rx="34" fill="#1b1b1b"/>
+    <rect x="246" y="38" width="268" height="250" rx="18" fill="#fff0f7"/>
+    <g stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="266" y="56" width="52" height="52" rx="12" fill="#3ddc97"/><circle cx="292" cy="82" r="14" fill="#fff"/>
+      <rect x="354" y="56" width="52" height="52" rx="12" fill="#ffd23f"/><polygon points="380,68 396,96 364,96" fill="#ff4f4f"/>
+      <rect x="442" y="56" width="52" height="52" rx="12" fill="#3a86ff"/><rect x="456" y="70" width="24" height="24" fill="#fff"/>
+      <rect x="266" y="130" width="52" height="52" rx="12" fill="#ff4f4f"/><circle cx="292" cy="156" r="10" fill="#ffd23f"/>
+      <rect x="354" y="130" width="52" height="52" rx="12" fill="#9b5de5"/><path d="M366 168 L380 140 L394 168 Z" fill="#fff"/>
+      <rect x="442" y="130" width="52" height="52" rx="12" fill="#ff8fc7"/><circle cx="468" cy="156" r="14" fill="#fff"/><circle cx="468" cy="156" r="5" fill="#1b1b1b"/>
+      <rect x="266" y="204" width="52" height="52" rx="12" fill="#ffd23f"/><rect x="280" y="218" width="24" height="24" fill="#3a86ff"/>
+      <rect x="354" y="204" width="52" height="52" rx="12" fill="#3a86ff"/><circle cx="380" cy="230" r="14" fill="#ffd23f"/>
+      <rect x="442" y="204" width="52" height="52" rx="12" fill="#3ddc97"/><polygon points="468,216 482,244 454,244" fill="#fff"/>
+    </g>
+    <g font-family="Jua, sans-serif" font-size="26" fill="#1b1b1b"><text x="40" y="150">동그라미</text><text x="570" y="150">세모</text><text x="570" y="190">네모</text></g>
+    <path d="M150 142 H228 M600 140 H520" stroke="#ff4f4f" stroke-width="5" fill="none" stroke-dasharray="8 8"/>
+  </svg><figcaption>스마트폰 아이콘은 단순한 도형으로 만들어요</figcaption></figure>
+
+  <div class="grid">
+    <div class="card c-blue"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="상자 모양 가구">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"><rect x="25" y="40" width="80" height="85" fill="#ffd23f"/><line x1="25" y1="82" x2="105" y2="82"/><circle cx="65" cy="61" r="4" fill="#1b1b1b"/><circle cx="65" cy="103" r="4" fill="#1b1b1b"/><rect x="125" y="75" width="75" height="50" fill="#ff4f4f"/><rect x="125" y="50" width="75" height="25" fill="#ff8fc7"/></g></svg>
+      <h3>이케아 가구</h3><p>꾸밈이 적고 쓰기 편해요. 상자로 포장해 직접 조립하기도 해요.</p></div>
+    <div class="card c-mint"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="스마트폰">
+      <rect x="70" y="8" width="80" height="124" rx="14" fill="#fff" stroke="#1b1b1b" stroke-width="5"/>
+      <g stroke="#1b1b1b" stroke-width="3"><circle cx="92" cy="40" r="10" fill="#3a86ff"/><rect x="118" y="30" width="20" height="20" fill="#ff4f4f"/><polygon points="92,70 104,92 80,92" fill="#ffd23f"/><circle cx="128" cy="82" r="10" fill="#9b5de5"/></g></svg>
+      <h3>스마트폰 아이콘</h3><p>전화, 메시지, 카메라 그림은 한눈에 알아봐요.</p></div>
+    <div class="card c-yellow"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="깔끔한 글자 Aa">
+      <rect x="10" y="10" width="200" height="120" fill="#fff" stroke="#1b1b1b" stroke-width="5"/>
+      <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M35 105 L65 35 L95 105 M48 82 H82" stroke="#ff4f4f"/><circle cx="145" cy="85" r="18" stroke="#3a86ff"/><line x1="163" y1="65" x2="163" y2="105" stroke="#3a86ff"/></g></svg>
+      <h3>깔끔한 글자</h3><p>책과 표지판에서 꾸밈 없는 글꼴을 찾아보세요.</p></div>
+    <div class="card c-pink"><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="큰 창문 아파트">
+      <rect x="45" y="8" width="130" height="124" fill="#fff" stroke="#1b1b1b" stroke-width="5"/>
+      <g fill="#3a86ff" stroke="#1b1b1b" stroke-width="3"><rect x="57" y="20" width="44" height="26"/><rect x="119" y="20" width="44" height="26"/><rect x="57" y="58" width="44" height="26"/><rect x="119" y="58" width="44" height="26"/><rect x="57" y="96" width="44" height="26"/></g><rect x="119" y="96" width="44" height="36" fill="#ffd23f" stroke="#1b1b1b" stroke-width="3"/></svg>
+      <h3>아파트 큰 창문</h3><p>햇빛이 잘 드는 큰 유리창과 네모난 모양도 바우하우스의 영향이에요.</p></div>
+  </div>
+
+  <div class="tip">💡 <b>알고 있나요?</b> 좋은 디자인의 비밀은 <b>단순하고 쓸모 있게</b> 만드는 거예요. 우리 방에서 그런 물건 세 가지를 찾아보세요!</div>
+
+  <h3>나도 바우하우스 디자이너!</h3>
+
+  <div class="grid">
+    <div class="card c-red"><div class="icon">🖼️</div><h3>1. 도형 그림 만들기</h3>
+      <ol class="steps">
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="색종이 오리기"><g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"><polygon points="40,110 75,40 110,110" fill="#ffd23f"/><rect x="120" y="50" width="60" height="60" fill="#ff4f4f"/></g><circle cx="190" cy="30" r="14" fill="#3a86ff" stroke="#1b1b1b" stroke-width="5"/><path d="M15 25 l25 20 M15 45 l25 -20" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/></svg>도형 오리기</li>
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="색칠하기"><g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"><polygon points="30,100 60,45 90,100" fill="#ffd23f"/><rect x="100" y="50" width="50" height="50" fill="#ff4f4f"/><circle cx="185" cy="75" r="25" fill="#3a86ff"/></g><path d="M20 125 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#9b5de5" stroke-width="5"/></svg>세모 노랑, 네모 빨강, 동그라미 파랑</li>
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="로봇 붙이기"><g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"><rect x="80" y="12" width="60" height="42" fill="#3a86ff"/><rect x="70" y="60" width="80" height="55" fill="#ff4f4f"/><circle cx="100" cy="33" r="7" fill="#ffd23f"/><circle cx="120" cy="33" r="7" fill="#ffd23f"/><polygon points="110,70 125,100 95,100" fill="#ffd23f"/></g></svg>붙여서 로봇이나 집 만들기</li>
+      </ol></div>
+    <div class="card c-purple"><div class="icon">🔤</div><h3>2. 내 이름 소문자 포스터</h3>
+      <ol class="steps">
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="소문자 쓰기"><rect x="10" y="20" width="200" height="100" fill="#fff" stroke="#1b1b1b" stroke-width="5"/><g fill="none" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round"><circle cx="55" cy="80" r="16"/><line x1="71" y1="64" x2="71" y2="96"/><line x1="100" y1="50" x2="100" y2="96"/><path d="M100 80 q15 -22 30 0 v16"/></g></svg>이름을 소문자로 써요</li>
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="자와 컴퍼스"><rect x="15" y="95" width="190" height="26" fill="#ffd23f" stroke="#1b1b1b" stroke-width="5"/><g stroke="#1b1b1b" stroke-width="3"><line x1="40" y1="95" x2="40" y2="110"/><line x1="70" y1="95" x2="70" y2="110"/><line x1="100" y1="95" x2="100" y2="110"/><line x1="130" y1="95" x2="130" y2="110"/></g><path d="M110 15 L80 90 M110 15 L140 90" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="110" cy="15" r="9" fill="#ff4f4f" stroke="#1b1b1b" stroke-width="4"/></svg>자와 컴퍼스로 반듯하게</li>
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="포스터"><rect x="35" y="8" width="150" height="124" fill="#fff" stroke="#1b1b1b" stroke-width="5"/><circle cx="85" cy="55" r="26" fill="#ff4f4f" stroke="#1b1b1b" stroke-width="5"/><rect x="105" y="65" width="55" height="45" fill="#3a86ff" stroke="#1b1b1b" stroke-width="5"/></svg>두 가지 색으로 칠해 붙여요</li>
+      </ol></div>
+    <div class="card c-mint"><div class="icon">🚢</div><h3>3. 쌓기 놀이 배 만들기</h3>
+      <ol class="steps">
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="상자와 블록"><g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"><rect x="20" y="70" width="70" height="55" fill="#ffd23f"/><rect x="100" y="85" width="50" height="40" fill="#3a86ff"/><rect x="155" y="95" width="40" height="30" fill="#ff4f4f"/><polygon points="50,70 75,30 100,70" fill="#9b5de5" transform="translate(30,0)"/></g></svg>상자나 블록 모으기</li>
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="블록 쌓기"><g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"><path d="M30 80 H190 L170 115 H50 Z" fill="#ff4f4f"/><rect x="80" y="50" width="50" height="30" fill="#ffd23f"/><polygon points="95,50 125,50 110,22" fill="#3a86ff"/></g></svg>쌓아서 배 모양 만들기</li>
+        <li><svg class="mini" viewBox="0 0 220 140" role="img" aria-label="색칠한 배와 별"><g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"><path d="M30 85 H190 L170 120 H50 Z" fill="#ff4f4f"/><rect x="80" y="55" width="50" height="30" fill="#ffd23f"/><rect x="140" y="65" width="30" height="20" fill="#3a86ff"/></g><path d="M100 25 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1 Z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="3"/></svg>색칠하고 가족에게 자랑!</li>
+      </ol></div>
+  </div>
+
+  <div class="tip">💡 <b>알고 있나요?</b> 바우하우스 학생들도 처음엔 종이와 도형으로 연습했어요. 오늘부터 여러분도 <span class="word">디자이너</span>예요!</div>
+</section>
+
+<section id="quiz" class="page">
+  <h2 class="sec-title"><span class="num">7</span> 도전! 바우하우스 퀴즈</h2>
+  <figure class="figure"><svg viewBox="0 0 760 200" role="img" aria-label="도전 트로피 그림" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="752" height="192" rx="18" fill="#fff"/><circle cx="70" cy="60" r="34" fill="#ff4f4f"/><rect x="40" y="115" width="70" height="60" fill="#3a86ff"/><path d="M130 175 L175 110 L220 175 Z" fill="#ffd23f"/><path d="M300 40 H400 V90 Q400 130 350 135 Q300 130 300 90 Z" fill="#ffd23f"/><path d="M300 55 H275 Q275 95 305 100 M400 55 H425 Q425 95 395 100" fill="none"/><rect x="340" y="135" width="20" height="26" fill="#ffd23f"/><rect x="315" y="161" width="70" height="18" fill="#9b5de5"/><path transform="translate(350 85)" d="M0-22 L6-7 22-7 9 3 14 19 0 10-14 19-9 3-22-7-6-7Z" fill="#ff4f4f"/><path transform="translate(470 50)" d="M0-22 L6-7 22-7 9 3 14 19 0 10-14 19-9 3-22-7-6-7Z" fill="#3ddc97"/><path transform="translate(250 40)" d="M0-22 L6-7 22-7 9 3 14 19 0 10-14 19-9 3-22-7-6-7Z" fill="#ff8fc7"/><path transform="translate(500 140)" d="M0-22 L6-7 22-7 9 3 14 19 0 10-14 19-9 3-22-7-6-7Z" fill="#3a86ff"/><text x="620" y="115" font-size="64" text-anchor="middle" font-family="Jua, sans-serif" stroke="none" fill="#1b1b1b">도전!</text><circle cx="720" cy="40" r="14" fill="#9b5de5"/><rect x="560" y="140" width="40" height="40" fill="#3ddc97"/><path d="M640 175 L665 135 L690 175 Z" fill="#ff8fc7"/></svg><figcaption>바우하우스 퀴즈에 도전해 보세요!</figcaption></figure>
+  <p class="lead">지금까지 배운 바우하우스 이야기를 얼마나 기억하고 있을까요? 보기를 눌러 정답을 맞혀 보세요!</p>
+
+  <div class="q card c-yellow" data-answer="1"><h3>Q1. 바우하우스 학교는 몇 년에 세워졌을까요?</h3><svg class="mini" viewBox="0 0 220 140" role="img" aria-hidden="true" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="25" width="140" height="100" rx="8" fill="#fff"/><rect x="40" y="25" width="140" height="32" rx="8" fill="#ff4f4f"/><circle cx="70" cy="22" r="6" fill="#ffd23f"/><circle cx="150" cy="22" r="6" fill="#ffd23f"/><text x="110" y="105" font-size="40" text-anchor="middle" font-family="Jua, sans-serif" stroke="none" fill="#1b1b1b">19??</text></svg><div class="opts"><button class="opt">1819년</button><button class="opt">1919년</button><button class="opt">2019년</button></div><p class="feedback"></p><p class="explain" hidden>바우하우스는 1919년에 문을 열었어요.</p></div>
+
+  <div class="q card c-pink" data-answer="2"><h3>Q2. 바우하우스는 어느 나라에서 시작되었을까요?</h3><svg class="mini" viewBox="0 0 220 140" role="img" aria-hidden="true" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="25" width="140" height="30" fill="#1b1b1b"/><rect x="40" y="55" width="140" height="30" fill="#ff4f4f"/><rect x="40" y="85" width="140" height="30" fill="#ffd23f"/><line x1="40" y1="20" x2="40" y2="130"/><circle cx="185" cy="115" r="14" fill="#3a86ff"/><text x="185" y="121" font-size="18" text-anchor="middle" font-family="Jua, sans-serif" stroke="none" fill="#1b1b1b">?</text></svg><div class="opts"><button class="opt">프랑스</button><button class="opt">미국</button><button class="opt">독일</button></div><p class="feedback"></p><p class="explain" hidden>바우하우스는 독일에서 시작되었어요.</p></div>
+
+  <div class="q card c-mint" data-answer="0"><h3>Q3. 바우하우스를 세운 사람은 누구일까요?</h3><svg class="mini" viewBox="0 0 220 140" role="img" aria-hidden="true" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="110" cy="50" r="24" fill="#ffd23f"/><path d="M60 125 Q60 80 110 80 Q160 80 160 125 Z" fill="#3a86ff"/><circle cx="175" cy="30" r="14" fill="#ff8fc7"/><text x="175" y="37" font-size="20" text-anchor="middle" font-family="Jua, sans-serif" stroke="none" fill="#1b1b1b">?</text></svg><div class="opts"><button class="opt">발터 그로피우스</button><button class="opt">바실리 칸딘스키</button><button class="opt">파블로 피카소</button></div><p class="feedback"></p><p class="explain" hidden>건축가 발터 그로피우스가 바우하우스를 세웠어요.</p></div>
+
+  <div class="q card c-blue" data-answer="1"><h3>Q4. '바우하우스'라는 이름은 무슨 뜻일까요?</h3><svg class="mini" viewBox="0 0 220 140" role="img" aria-hidden="true" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M40 70 L110 20 L180 70 Z" fill="#ff4f4f"/><rect x="55" y="70" width="110" height="55" fill="#ffd23f"/><rect x="95" y="90" width="30" height="35" fill="#3a86ff"/><rect x="62" y="80" width="22" height="20" fill="#fff"/></svg><div class="opts"><button class="opt">그림 그리는 방</button><button class="opt">집 짓기</button><button class="opt">옷 만들기</button></div><p class="feedback"></p><p class="explain" hidden>바우하우스는 독일말로 '집 짓기'라는 뜻이에요.</p></div>
+
+  <div class="q card c-purple" data-answer="2"><h3>Q5. 칸딘스키는 세모에 어떤 색이 어울린다고 생각했을까요?</h3><svg class="mini" viewBox="0 0 220 140" role="img" aria-hidden="true" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M110 20 L170 110 L50 110 Z" fill="#fff"/><text x="110" y="95" font-size="42" text-anchor="middle" font-family="Jua, sans-serif" stroke="none" fill="#1b1b1b">?</text><circle cx="40" cy="35" r="12" fill="#ff4f4f"/><rect x="165" y="25" width="24" height="24" fill="#3a86ff"/><circle cx="180" cy="120" r="10" fill="#ffd23f"/></svg><div class="opts"><button class="opt">빨강</button><button class="opt">파랑</button><button class="opt">노랑</button></div><p class="feedback"></p><p class="explain" hidden>칸딘스키는 세모에는 노랑이 어울린다고 생각했어요.</p></div>
+
+  <div class="q card c-red" data-answer="0"><h3>Q6. 바실리 의자는 무엇으로 만들었을까요?</h3><svg class="mini" viewBox="0 0 220 140" role="img" aria-hidden="true" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M70 20 V75 H150 V125 M70 75 V125" fill="none" stroke-width="10"/><path d="M70 20 V75 H150 V125 M70 75 V125" fill="none" stroke="#9b5de5" stroke-width="4"/><circle cx="170" cy="30" r="12" fill="#3ddc97"/></svg><div class="opts"><button class="opt">자전거 핸들처럼 구부린 쇠파이프</button><button class="opt">두꺼운 통나무</button><button class="opt">부드러운 솜과 천</button></div><p class="feedback"></p><p class="explain" hidden>마르셀 브로이어는 자전거 핸들을 보고 떠올려 쇠파이프로 바실리 의자를 만들었어요.</p></div>
+
+  <div class="q card c-yellow" data-answer="1"><h3>Q7. 1925년에 바우하우스는 어느 도시로 이사했을까요?</h3><svg class="mini" viewBox="0 0 220 140" role="img" aria-hidden="true" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="75" width="110" height="45" fill="#ffd23f"/><path d="M130 90 H165 L185 105 V120 H130 Z" fill="#3a86ff"/><circle cx="55" cy="122" r="14" fill="#fff"/><circle cx="155" cy="122" r="14" fill="#fff"/><path d="M20 40 H70 M30 55 H90" stroke-width="5" fill="none"/></svg><div class="opts"><button class="opt">바이마르</button><button class="opt">데사우</button><button class="opt">베를린</button></div><p class="feedback"></p><p class="explain" hidden>바우하우스는 1925년에 바이마르에서 데사우로 이사했어요.</p></div>
+
+  <div class="q card c-pink" data-answer="2"><h3>Q8. "적을수록 좋다"라고 말한 건축가는 누구일까요?</h3><svg class="mini" viewBox="0 0 220 140" role="img" aria-hidden="true" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="70" y="15" width="80" height="110" fill="#3a86ff"/><g fill="#fff" stroke-width="3"><rect x="80" y="26" width="18" height="16"/><rect x="122" y="26" width="18" height="16"/><rect x="80" y="54" width="18" height="16"/><rect x="122" y="54" width="18" height="16"/><rect x="80" y="82" width="18" height="16"/><rect x="122" y="82" width="18" height="16"/></g><line x1="40" y1="125" x2="180" y2="125"/></svg><div class="opts"><button class="opt">안토니 가우디</button><button class="opt">르 코르뷔지에</button><button class="opt">미스 반 데어 로에</button></div><p class="feedback"></p><p class="explain" hidden>미스 반 데어 로에는 꼭 필요한 것만 담은 단순한 디자인이 좋다고 말했어요.</p></div>
+
+  <div class="score-box"><button class="btn" id="scoreBtn">내 점수 보기</button><p id="scoreText"></p></div>
+</section>
+
+<section id="dict" class="page">
+  <h2 class="sec-title"><span class="num">8</span> 어려운 낱말 사전</h2>
+  <p class="lead">글을 읽다가 모르는 낱말이 나왔나요? 여기에서 쉬운 말로 찾아보세요.</p>
+  <input class="dict-search" id="dictSearch" placeholder="🔍 궁금한 낱말을 찾아보세요">
+  <dl class="dict">
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 32 L28 8 L32 12 L12 36 L6 36Z" fill="#ffd23f"/><circle cx="12" cy="12" r="6" fill="#ff4f4f"/></svg>디자인</dt><dd>물건이나 그림을 어떤 모양과 색으로 만들지 생각하고 꾸미는 일이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="8" y="14" width="24" height="22" fill="#ffd23f"/><path d="M5 14 L20 4 L35 14Z" fill="#ff4f4f"/></svg>건축</dt><dd>집이나 학교 같은 건물을 짓는 일이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="20" cy="12" r="7" fill="#ff8fc7"/><path d="M8 36 Q8 22 20 22 Q32 22 32 36Z" fill="#3a86ff"/><path d="M10 8 H30" /></svg>건축가</dt><dd>건물을 어떻게 지을지 설계하는 사람이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="6" y="26" width="28" height="8" fill="#9b5de5"/><path d="M10 6 L20 16 M30 6 L20 16" /><rect x="16" y="14" width="8" height="12" fill="#ffd23f"/></svg>공방</dt><dd>물건을 직접 손으로 만드는 작은 일터예요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="20" cy="20" r="9" fill="#3ddc97"/><path d="M20 4 V9 M20 31 V36 M4 20 H9 M31 20 H36"/></svg>기능</dt><dd>어떤 물건이 하는 일이에요. 의자의 기능은 앉는 것이지요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="6" y="6" width="16" height="16" fill="#ff4f4f"/><circle cx="26" cy="26" r="9" fill="#3a86ff"/></svg>모더니즘</dt><dd>옛날 방식에서 벗어나 새롭고 단순한 것을 만들려는 생각이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="14" cy="14" r="9" fill="#ff4f4f"/><circle cx="26" cy="14" r="9" fill="#ffd23f"/><circle cx="20" cy="26" r="9" fill="#3a86ff"/></svg>삼원색</dt><dd>다른 색을 만드는 바탕이 되는 세 가지 색이에요. 빨강, 파랑, 노랑을 말해요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 20 L14 4 L24 20Z" fill="#ffd23f"/><rect x="18" y="20" width="16" height="16" fill="#ff4f4f"/><circle cx="10" cy="30" r="6" fill="#3a86ff"/></svg>기하학 도형</dt><dd>동그라미, 세모, 네모처럼 반듯하게 그릴 수 있는 모양이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 30 V12 H30" fill="none" stroke-width="9"/><path d="M6 30 V12 H30" fill="none" stroke="#3a86ff" stroke-width="3"/></svg>강철 파이프</dt><dd>튼튼한 쇠로 만든 길쭉하고 속이 빈 관이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="6" y="6" width="28" height="28" fill="#fff"/><path d="M14 6V34M22 6V34M30 6V34" stroke="#ff4f4f"/><path d="M6 14H34M6 22H34M6 30H34" stroke="#3a86ff"/></svg>베틀/직조</dt><dd>베틀은 실로 천을 짜는 기계이고, 직조는 실을 엮어 천을 짜는 일이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="4" y="4" width="32" height="32" fill="#ffd23f"/><text x="20" y="30" font-size="26" text-anchor="middle" font-family="Jua, sans-serif" stroke="none" fill="#1b1b1b">Aa</text></svg>타이포그래피</dt><dd>글자의 모양과 크기를 보기 좋게 꾸미는 일이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="4" y="6" width="12" height="12" fill="#ff4f4f"/><rect x="24" y="6" width="12" height="12" fill="#ff4f4f"/><rect x="4" y="24" width="12" height="12" fill="#ff4f4f"/><rect x="24" y="24" width="12" height="12" fill="#ff4f4f"/></svg>대량 생산</dt><dd>같은 물건을 한꺼번에 아주 많이 만드는 것이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="6" y="14" width="28" height="22" fill="#ff8fc7"/><path d="M4 14 L20 4 L36 14Z" fill="#9b5de5"/><rect x="16" y="24" width="8" height="12" fill="#fff"/></svg>바이마르</dt><dd>독일에 있는 도시예요. 바우하우스가 처음 문을 연 곳이에요.</dd></div>
+    <div class="entry"><dt><svg width="34" height="34" viewBox="0 0 40 40" style="vertical-align:middle;margin-right:6px" aria-hidden="true" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="8" y="6" width="24" height="30" fill="#3a86ff"/><path d="M13 12h5M22 12h5M13 20h5M22 20h5M13 28h5M22 28h5" stroke="#fff" stroke-width="3"/></svg>데사우</dt><dd>독일에 있는 도시예요. 바우하우스가 1925년에 이사해 1926년에 새 학교 건물을 완성한 곳이에요.</dd></div>
+  </dl>
+</section>
+
+
+
+<div class="pager" id="pager"></div>
+</main>
+
+<footer>만든 곳: <span>꼬마 디자이너 연구소</span> · 바우하우스처럼 <span>단순하고 쓸모 있게!</span> 🔺🟥🔵</footer>
+
+<script>
+const order=[...document.querySelectorAll('.page')].map(s=>s.id);
+const titles={};document.querySelectorAll('#menu a').forEach(a=>titles[a.hash.slice(1)]=a.textContent);
+function show(id){
+  if(!order.includes(id)) id='home';
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('show',s.id===id));
+  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
+  const i=order.indexOf(id), pg=document.getElementById('pager'); pg.innerHTML='';
+  if(i>0) pg.innerHTML+=`<a class="btn" href="#${order[i-1]}">◀ ${titles[order[i-1]]||'이전'}</a>`; else pg.innerHTML+='<span></span>';
+  if(i<order.length-1) pg.innerHTML+=`<a class="btn next" href="#${order[i+1]}">${titles[order[i+1]]||'다음'} ▶</a>`;
+  pg.querySelectorAll('a').forEach(a=>a.style.textDecoration='none');
+  window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'home');
+
+/* 도형 색칠 게임 */
+const palette=['#ffd23f','#ff4f4f','#3a86ff','#3ddc97','#ff8fc7'];
+document.querySelectorAll('.shape').forEach(s=>{
+  s.dataset.i=-1;
+  s.addEventListener('click',()=>{s.dataset.i=(+s.dataset.i+1)%palette.length;s.style.backgroundColor=palette[s.dataset.i];
+    const r=document.getElementById('shapeResult'); if(r) r.textContent='';});
+});
+const cs=document.getElementById('checkShapes');
+if(cs) cs.addEventListener('click',()=>{
+  const ans={tri:0,sq:1,ci:2}; let ok=0;
+  document.querySelectorAll('.shape').forEach(s=>{ if(+s.dataset.i===ans[s.dataset.shape]) ok++; });
+  document.querySelectorAll('.shape').forEach(s=>{s.dataset.i=ans[s.dataset.shape];s.style.backgroundColor=palette[ans[s.dataset.shape]];});
+  document.getElementById('shapeResult').textContent = ok===3?'🎉 와! 칸딘스키 선생님과 똑같아요! 세모=노랑, 네모=빨강, 동그라미=파랑':
+    `칸딘스키 선생님의 답은 세모=노랑, 네모=빨강, 동그라미=파랑이에요. (${ok}개 같았어요!) 하지만 여러분 생각도 멋진 정답이에요 😊`;
+});
+
+/* 퀴즈 */
+let answered=0, correct=0;
+document.querySelectorAll('.q').forEach(q=>{
+  const ans=+q.dataset.answer, opts=q.querySelectorAll('.opt');
+  opts.forEach((b,i)=>b.addEventListener('click',()=>{
+    opts.forEach(o=>o.disabled=true); answered++;
+    opts[ans].classList.add('right');
+    const fb=q.querySelector('.feedback');
+    if(i===ans){correct++; fb.textContent='⭕ 딩동댕! 정답이에요!';}
+    else{b.classList.add('wrong'); fb.textContent='❌ 아쉬워요! 초록색이 정답이에요.';}
+    const ex=q.querySelector('.explain'); if(ex) ex.hidden=false;
+  }));
+});
+const sb=document.getElementById('scoreBtn');
+if(sb) sb.addEventListener('click',()=>{
+  const total=document.querySelectorAll('.q').length;
+  const msg=correct===total?'🏆 만점! 바우하우스 박사님이에요!':correct>=total*0.6?'🌟 정말 잘했어요!':'💪 다시 읽고 또 도전해 봐요!';
+  document.getElementById('scoreText').textContent=`${total}문제 중 ${correct}개 맞혔어요! (푼 문제 ${answered}개) ${msg}`;
+});
+
+/* 낱말 사전 검색 */
+const ds=document.getElementById('dictSearch');
+if(ds) ds.addEventListener('input',()=>{
+  const k=ds.value.trim();
+  document.querySelectorAll('.entry').forEach(e=>e.style.display=!k||e.textContent.includes(k)?'':'none');
+});
+/* 어려운 낱말 누르면 사전으로 */
+document.querySelectorAll('.word').forEach(w=>{
+  w.title='누르면 낱말 사전에서 찾아봐요!';
+  w.addEventListener('click',()=>{location.hash='#dict'; if(ds){ds.value=w.textContent.trim().slice(0,2);ds.dispatchEvent(new Event('input'));}});
+});
+</script>
+</body>
+</html>
